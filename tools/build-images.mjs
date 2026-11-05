@@ -12,7 +12,7 @@
  *   2. Drop full-resolution photographs (jpg/jpeg/png/tiff) into images/source/
  *   3. npm run build:images
  *   4. Reference the output in <img> / <picture> markup, e.g.:
- *      images/ad-system-prototype-1280.webp
+ *      images/field/digester-site-1280.webp
  */
 import sharp from 'sharp';
 import { readdir, mkdir } from 'node:fs/promises';
@@ -33,6 +33,11 @@ const SOURCE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.tiff']);
 // than ~440 CSS px. Cut-out portraits (transparent PNGs) are flattened onto
 // Forest Green so they match the monogram tiles they replace.
 const TEAM_WIDTHS = [440, 880];
+// Headshots shot landscape against a backdrop (the 2026-11 Drive shoot) are kept
+// at their own 3:2 frame instead: the open founder panel is wider than it is
+// tall, and a 3:4 crop of a head-and-shoulders frame fills it with only a face.
+const TEAM_FULL_FRAME = new Set(['brenden-fowler-headshot']);
+const TEAM_FULL_FRAME_WIDTHS = [880, 1760];
 const TEAM_RATIO = 3 / 4;
 const FOREST_GREEN = '#15342D';
 
@@ -77,6 +82,17 @@ async function buildTeam() {
     const name = path.parse(file).name;
     const inputPath = path.join(TEAM_SRC_DIR, file);
 
+    if (TEAM_FULL_FRAME.has(name)) {
+      for (const width of TEAM_FULL_FRAME_WIDTHS) {
+        const base = sharp(inputPath).rotate().resize({ width });
+        const stem = path.join(TEAM_OUT_DIR, `${name}-${width}`);
+        const info = await base.clone().webp({ quality: 84 }).toFile(`${stem}.webp`);
+        await base.clone().avif({ quality: 62 }).toFile(`${stem}.avif`);
+        console.log(`Wrote ${path.relative(process.cwd(), stem)}.webp + .avif (${info.width}x${info.height})`);
+      }
+      continue;
+    }
+
     for (const width of TEAM_WIDTHS) {
       const height = Math.round(width / TEAM_RATIO);
       const base = sharp(inputPath)
@@ -95,9 +111,39 @@ async function buildTeam() {
   }
 }
 
+// Field photography (the Drive shoot of the digester site) lives in its own
+// folder so it can be placed in several layouts: the home chapters, the built
+// page's contact-sheet strip, the platform band and the team candids. Scaled
+// whole, never cropped here; each layout crops with object-fit/object-position.
+const FIELD_SRC_DIR = path.join(SRC_DIR, 'field');
+const FIELD_OUT_DIR = path.join(OUT_DIR, 'field');
+const FIELD_WIDTHS = [640, 1280, 1920];
+
+async function buildField() {
+  if (!existsSync(FIELD_SRC_DIR)) return;
+  const files = (await readdir(FIELD_SRC_DIR))
+    .filter(f => SOURCE_EXTENSIONS.has(path.extname(f).toLowerCase()));
+  if (files.length === 0) return;
+
+  await mkdir(FIELD_OUT_DIR, { recursive: true });
+
+  for (const file of files) {
+    const name = path.parse(file).name;
+    const inputPath = path.join(FIELD_SRC_DIR, file);
+    for (const width of FIELD_WIDTHS) {
+      const base = sharp(inputPath).rotate().resize({ width });
+      const stem = path.join(FIELD_OUT_DIR, `${name}-${width}`);
+      const info = await base.clone().webp({ quality: 80 }).toFile(`${stem}.webp`);
+      await base.clone().avif({ quality: 56 }).toFile(`${stem}.avif`);
+      console.log(`Wrote ${path.relative(process.cwd(), stem)}.webp + .avif (${info.width}x${info.height})`);
+    }
+  }
+}
+
 async function main() {
   await buildHero();
   await buildTeam();
+  await buildField();
 
   if (!existsSync(SRC_DIR)) {
     console.error(`No source directory found at ${path.relative(process.cwd(), SRC_DIR)}.`);

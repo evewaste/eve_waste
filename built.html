@@ -61,8 +61,8 @@
   <link rel="preload" href="assets/fonts/barlow-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css?v=78f402cb">
   <link rel="stylesheet" href="css/styles.css?v=8fb52a5c">
-  <link rel="stylesheet" href="css/use-cases.css?v=da314a83">
-  <link rel="stylesheet" href="css/investors.css?v=89285c27">
+  <link rel="stylesheet" href="css/use-cases.css?v=77785a49">
+  <link rel="stylesheet" href="css/investors.css?v=d3120beb">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -191,16 +191,11 @@
         <figure class="prototype-figure proto-band__media" tabindex="0">
           <div class="prototype-photo prototype-photo--filled">
             <picture>
-              <source type="image/avif"
-                srcset="images/ad-system-prototype-640.avif 640w, images/ad-system-prototype-1280.avif 1280w, images/ad-system-prototype-1920.avif 1920w"
-                sizes="(min-width: 769px) 45vw, 100vw">
-              <source type="image/webp"
-                srcset="images/ad-system-prototype-640.webp 640w, images/ad-system-prototype-1280.webp 1280w, images/ad-system-prototype-1920.webp 1920w"
-                sizes="(min-width: 769px) 45vw, 100vw">
-              <img src="images/ad-system-prototype-1280.webp" width="1280" height="1707"
-                loading="lazy" decoding="async"
-                alt="Two EvE Waste team members in white protective suits standing on either side of the AD system prototype, a pallet-mounted tank installed outdoors.">
-            </picture>
+                <source type="image/avif" srcset="images/field/brenden-at-digester-640.avif 640w, images/field/brenden-at-digester-1280.avif 1280w, images/field/brenden-at-digester-1920.avif 1920w" sizes="(min-width: 769px) 45vw, 100vw">
+                <source type="image/webp" srcset="images/field/brenden-at-digester-640.webp 640w, images/field/brenden-at-digester-1280.webp 1280w, images/field/brenden-at-digester-1920.webp 1920w" sizes="(min-width: 769px) 45vw, 100vw">
+                <img src="images/field/brenden-at-digester-1280.webp" width="1280" height="853" loading="lazy" decoding="async"
+                  alt="An EvE Waste founder in a lab coat and gloves smiling beside the AD system prototype, a caged digester tank under a blue cover, installed outdoors against a building.">
+              </picture>
           </div>
           <figcaption class="prototype-overlay">
             <span class="prototype-overlay__eyebrow">Full specifications</span>
@@ -232,6 +227,100 @@
                there is nothing substantiated to put in it yet. -->
         </div>
       </article>
+    </section>
+
+    <!-- Field log. Every frame from the digester shoot, laid out as a strip of
+         film negatives: sprocket rails top and bottom, the camera's own frame
+         numbers as captions, scroll-snapping sideways. New frames from the Drive
+         shoot go in as further <li> elements (sources in images/source/field/,
+         then npm run build:images). Captions describe only what is in frame. -->
+    <section class="section section--dark field-log" id="field-log" aria-labelledby="fieldLogTitle">
+      <div class="container">
+        <div class="section__header fade-up">
+          <span class="section__eyebrow">Field log</span>
+          <h2 class="section__title" id="fieldLogTitle">On site with the prototype</h2>
+          <p class="section__lead">Unretouched frames from a working session at the digester. Scroll sideways.</p>
+        </div>
+      </div>
+      <ol class="field-strip" tabindex="0" aria-label="Field photographs, scroll horizontally">
+        <li class="field-strip__frame field-strip__frame--portrait">
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="images/field/feedstock-carry-640.avif 640w, images/field/feedstock-carry-1280.avif 1280w, images/field/feedstock-carry-1920.avif 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <source type="image/webp" srcset="images/field/feedstock-carry-640.webp 640w, images/field/feedstock-carry-1280.webp 1280w, images/field/feedstock-carry-1920.webp 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <img src="images/field/feedstock-carry-1280.webp" width="1280" height="1920" loading="lazy" decoding="async"
+                alt="A founder carrying a clear bin of food-waste feedstock to the digester.">
+            </picture>
+            <figcaption><span class="field-strip__num">0760</span> Feedstock in</figcaption>
+          </figure>
+        </li>
+        <li class="field-strip__frame">
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="images/field/digester-cover-detail-640.avif 640w, images/field/digester-cover-detail-1280.avif 1280w, images/field/digester-cover-detail-1920.avif 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <source type="image/webp" srcset="images/field/digester-cover-detail-640.webp 640w, images/field/digester-cover-detail-1280.webp 1280w, images/field/digester-cover-detail-1920.webp 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <img src="images/field/digester-cover-detail-1280.webp" width="1280" height="853" loading="lazy" decoding="async"
+                alt="The digester tank in its steel cage, its feed port under a blue cover.">
+            </picture>
+            <figcaption><span class="field-strip__num">0764</span> Feed port</figcaption>
+          </figure>
+        </li>
+        <li class="field-strip__frame">
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="images/field/cover-check-640.avif 640w, images/field/cover-check-1280.avif 1280w, images/field/cover-check-1920.avif 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <source type="image/webp" srcset="images/field/cover-check-640.webp 640w, images/field/cover-check-1280.webp 1280w, images/field/cover-check-1920.webp 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <img src="images/field/cover-check-1280.webp" width="1280" height="853" loading="lazy" decoding="async"
+                alt="A founder in a lab coat checking the blue cover on the digester.">
+            </picture>
+            <figcaption><span class="field-strip__num">0771</span> Cover check</figcaption>
+          </figure>
+        </li>
+        <li class="field-strip__frame">
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="images/field/cover-lift-640.avif 640w, images/field/cover-lift-1280.avif 1280w, images/field/cover-lift-1920.avif 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <source type="image/webp" srcset="images/field/cover-lift-640.webp 640w, images/field/cover-lift-1280.webp 1280w, images/field/cover-lift-1920.webp 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <img src="images/field/cover-lift-1280.webp" width="1280" height="853" loading="lazy" decoding="async"
+                alt="A founder lifting the blue cover to reach the digester feed port.">
+            </picture>
+            <figcaption><span class="field-strip__num">0773</span> Cover lifted</figcaption>
+          </figure>
+        </li>
+        <li class="field-strip__frame">
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="images/field/brenden-at-digester-640.avif 640w, images/field/brenden-at-digester-1280.avif 1280w, images/field/brenden-at-digester-1920.avif 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <source type="image/webp" srcset="images/field/brenden-at-digester-640.webp 640w, images/field/brenden-at-digester-1280.webp 1280w, images/field/brenden-at-digester-1920.webp 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <img src="images/field/brenden-at-digester-1280.webp" width="1280" height="853" loading="lazy" decoding="async"
+                alt="A founder smiling at the camera with one hand on the digester.">
+            </picture>
+            <figcaption><span class="field-strip__num">0774</span> At the unit</figcaption>
+          </figure>
+        </li>
+        <li class="field-strip__frame">
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="images/field/ben-at-digester-640.avif 640w, images/field/ben-at-digester-1280.avif 1280w, images/field/ben-at-digester-1920.avif 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <source type="image/webp" srcset="images/field/ben-at-digester-640.webp 640w, images/field/ben-at-digester-1280.webp 1280w, images/field/ben-at-digester-1920.webp 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <img src="images/field/ben-at-digester-1280.webp" width="1280" height="853" loading="lazy" decoding="async"
+                alt="A founder in green safety glasses working at the digester.">
+            </picture>
+            <figcaption><span class="field-strip__num">0775</span> Second check</figcaption>
+          </figure>
+        </li>
+        <li class="field-strip__frame">
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="images/field/digester-site-640.avif 640w, images/field/digester-site-1280.avif 1280w, images/field/digester-site-1920.avif 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <source type="image/webp" srcset="images/field/digester-site-640.webp 640w, images/field/digester-site-1280.webp 1280w, images/field/digester-site-1920.webp 1920w" sizes="(min-width: 769px) 34vw, 80vw">
+              <img src="images/field/digester-site-1280.webp" width="1280" height="853" loading="lazy" decoding="async"
+                alt="The whole installation: digester, cover and building, with a founder walking toward the unit.">
+            </picture>
+            <figcaption><span class="field-strip__num">0795</span> The site</figcaption>
+          </figure>
+        </li>
+      </ol>
     </section>
 
     <section class="section section--dark">

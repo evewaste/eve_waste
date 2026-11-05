@@ -115,8 +115,49 @@
   transition-delay: 0.15s;
 }
 
+/* On-site inset: the open panel pins a small field photograph to its top
+   right corner, taped-print style, so the formal headshot and the founder at
+   work sit together. Only the open panel shows it; it fades in after the panel
+   has finished widening. */
+.member-field {
+  position: absolute;
+  top: 24px;
+  right: clamp(16px, 2vw, 32px);
+  z-index: 2;
+  width: clamp(150px, 15vw, 230px);
+  margin: 0;
+  padding: 6px 6px 0;
+  background: var(--cloud-white);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  transform: rotate(3deg);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.founder-panel:last-child .member-field,
+.founder-panel:first-child .member-field { right: var(--bleed-pad); }
+.member-field picture,
+.member-field img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.member-field figcaption {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  padding: 6px 2px 7px;
+}
+.founder-panel.is-open .member-field { opacity: 1; transition-delay: 0.35s; }
+
 @media (max-width: 1024px) {
   .founder-panel.is-open { flex-grow: 3.2; }
+  .member-field { width: 140px; }
 }
 @media (max-width: 768px) {
   .founder-panels { flex-direction: column; height: auto; }
@@ -134,10 +175,12 @@
   }
   .js .founder-panel .member-bio,
   .js .founder-panel .member-email { max-height: none; opacity: 1; }
+  .member-field { opacity: 1; top: 16px; right: var(--bleed-pad); width: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .founder-panel,
   .member-photo img,
   .js .founder-panel .member-bio,
-  .js .founder-panel .member-email { transition: none; }
+  .js .founder-panel .member-email,
+  .member-field { transition: none; }
 }

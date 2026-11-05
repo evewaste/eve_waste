@@ -37,6 +37,23 @@ regenerated to match, or delete the file. Harmless as-is, just inconsistent.
 
 ---
 
+### 37. The rest of the 2026-11 Drive photo shoot (95 of 103 frames)
+Folder `1kWWAZSe1et5rawsHG6zpWfIpUznl9QQ2` holds 103 Canon frames (6–10 MB each).
+The Drive connector used to build the site can only return files up to about
+6.3 MB, so only eight came through: IMG_0742 (Brenden's headshot), 0760, 0764,
+0771, 0773, 0774, 0775, 0795. They are placed on the home hero and the four home
+chapters, the built page (prototype band and the field-log strip), the team page
+(Brenden's headshot and the "On site" insets), the platform field band and the
+investors founder rows. Ben's and Kyla's headshots from the same black-curtain
+setup are among the frames that did not come through, so their older portraits
+are still live and the three no longer match.
+**Needed:** the remaining frames, exported smaller (e.g. long edge 3000 px, which
+also fits the connector) or added to `images/source/` locally. Then:
+headshots → `images/source/team/<name>-headshot.jpg` (add the name to
+`TEAM_FULL_FRAME` in `tools/build-images.mjs`), field frames →
+`images/source/field/`, run `npm run build:images`, and add each new frame to
+the field-log strip on `built.html` as another `<li>`.
+
 ## Still open — verification that needs a real browser
 
 Not doable in the build environment. These are yours to run.

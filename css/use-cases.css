@@ -580,3 +580,74 @@
   .criteria-list { grid-template-columns: 1fr; }
   .keep-list { grid-template-columns: 1fr; gap: 18px; }
 }
+
+/* --- Field log (built.html) ---
+   The digester shoot as a strip of film negatives: a dark band with sprocket
+   rails drawn top and bottom in CSS (a repeating gradient of rounded holes),
+   frames of one height and natural width, scroll-snapping sideways. The camera's
+   own frame numbers caption each shot, the way a contact sheet would. */
+.field-log { padding-bottom: calc(var(--section-padding) * 0.75); }
+.field-strip {
+  --rail: 26px;
+  list-style: none;
+  margin: 0;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--bleed-pad);
+  padding: calc(var(--rail) + 10px) var(--bleed-pad) calc(var(--rail) + 10px);
+  background-color: #0d1610;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(218, 225, 222, 0.16) 0 4px, transparent 4.5px),
+    radial-gradient(circle at 50% 50%, rgba(218, 225, 222, 0.16) 0 4px, transparent 4.5px);
+  background-size: 22px var(--rail), 22px var(--rail);
+  background-position: 0 0, 0 100%;
+  background-repeat: repeat-x;
+  scrollbar-width: thin;
+  scrollbar-color: var(--inverse-primary) transparent;
+}
+.field-strip:focus-visible { outline: 2px solid var(--inverse-primary); outline-offset: -2px; }
+.field-strip__frame {
+  flex: none;
+  scroll-snap-align: start;
+  height: clamp(240px, 46vh, 460px);
+  aspect-ratio: 3 / 2;
+}
+.field-strip__frame--portrait { aspect-ratio: 2 / 3; }
+.field-strip__frame figure {
+  position: relative;
+  height: 100%;
+  margin: 0;
+}
+.field-strip__frame picture,
+.field-strip__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.field-strip__frame img {
+  filter: saturate(0.85);
+  transition: filter 0.35s ease;
+}
+.field-strip__frame:hover img { filter: none; }
+.field-strip__frame figcaption {
+  position: absolute;
+  left: 0;
+  bottom: calc(-1 * var(--rail) - 6px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-fixed);
+  white-space: nowrap;
+}
+.field-strip__num { color: #e0a14a; margin-right: 6px; }
+@media (max-width: 768px) {
+  .field-strip__frame { height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-strip__frame img { transition: none; }
+}

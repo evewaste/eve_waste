@@ -47,7 +47,7 @@
   Strict-Transport-Security: max-age=86400
 
 # Images and static assets carry their size or purpose in the filename
-# (ad-system-prototype-1280.avif, favicon-32.png), so a new version is a new
+# (field/digester-site-1280.avif, favicon-32.png), so a new version is a new
 # name. Safe to cache hard.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

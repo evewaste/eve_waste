@@ -38,7 +38,7 @@
   object-fit: cover;
 }
 /* Tint: a light wash of Sprout Green, multiplied, so whites read faintly green
-   and the blue bucket and grey sky sit closer to the palette. */
+   and the blue tarp and bright sky sit closer to the palette. */
 .hero__media::before {
   content: '';
   position: absolute;
@@ -866,6 +866,86 @@
   max-width: 56ch;
 }
 
+/* Chapter photographs: an opening aperture.
+   Each pinned chapter carries one photograph from the digester shoot, set to
+   the right screen edge at full panel height. The window widens chapter by
+   chapter (26vw -> 38vw) while the subject pulls back, from the feed port to
+   the whole site, so turning the four chapters reads as a camera stepping back.
+   The left edge is cut on a slant so the photo meets the ground on an angle
+   rather than a hard vertical. Text never sits on the photo: the chapter's
+   right padding reserves the window's width. */
+.chapter {
+  --aperture: 26vw;
+  padding-right: calc(var(--aperture) + clamp(24px, 4vw, 72px));
+}
+.chapter:nth-child(2) { --aperture: 30vw; }
+.chapter:nth-child(3) { --aperture: 34vw; }
+.chapter:nth-child(4) { --aperture: 38vw; }
+/* The outline numeral gives up some width to the photograph. */
+.chapter .chapter__num { font-size: clamp(7rem, 14vw, 15rem); }
+.chapter__photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--aperture);
+  margin: 0;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+.chapter__photo picture,
+.chapter__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chapter:nth-child(1) .chapter__photo img { object-position: 30% 40%; }
+.chapter:nth-child(2) .chapter__photo img { object-position: 25% 50%; }
+.chapter:nth-child(3) .chapter__photo img { object-position: 40% 50%; }
+.chapter:nth-child(4) .chapter__photo img { object-position: 70% 60%; }
+/* A thin wash of the chapter's own ground over the photo's foot, so the
+   caption holds contrast and the image settles into the panel colour. */
+.chapter__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(21, 33, 22, 0.78) 0%, rgba(21, 33, 22, 0) 30%);
+  pointer-events: none;
+}
+.chapter__caption {
+  position: absolute;
+  right: var(--bleed-pad);
+  bottom: 28px;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-dark);
+}
+.chapter__caption span { color: var(--inverse-primary); margin-right: 8px; }
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .chapter,
+  .chapter:nth-child(n+2) { --aperture: 32vw; }
+  .chapter .chapter__num { font-size: clamp(5rem, 11vw, 8rem); }
+}
+
+@media (max-width: 768px) {
+  /* Phones: the photograph becomes a full-width band at the top of each
+     chapter, square-cut, and the aperture conceit is dropped. */
+  .chapter { padding-right: var(--bleed-pad); }
+  .chapter__photo {
+    position: relative;
+    order: -1;
+    width: auto;
+    margin: -56px calc(-1 * var(--bleed-pad)) 24px;
+    aspect-ratio: 3 / 2;
+    clip-path: none;
+  }
+}
+
 @media (max-width: 768px) {
   /* No pinning on phones: a 100vh panel per pillar is a lot of thumb travel. */
   .chapter {
@@ -875,7 +955,8 @@
     gap: 8px;
     padding: 56px var(--bleed-pad) 0;
   }
-  .chapter__num { font-size: clamp(6rem, 32vw, 9rem); order: 2; }
+  .chapter__num,
+  .chapter .chapter__num { font-size: clamp(6rem, 32vw, 9rem); order: 2; }
   .chapter__text { padding-bottom: 0; }
 }
 

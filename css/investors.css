@@ -274,6 +274,52 @@
 .founder-row:focus-visible .founder-row__role { color: var(--on-accent); }
 .founder-rows + .container .invest-actions { margin-top: 40px; }
 
+/* Founder row photographs: hovering or focusing a name deals that founder's
+   photograph onto the row like a print dropped on a desk, tilted, between the
+   name and the role. Decorative (alt="", aria-hidden): the name is the content.
+   Hidden on touch screens, where there is no hover to reveal it. */
+.founder-row { position: relative; }
+.founder-row__name,
+.founder-row__role { position: relative; z-index: 1; }
+.founder-row__photo {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--bleed-pad) + 300px);
+  z-index: 0;
+  width: clamp(160px, 16vw, 240px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 6px solid var(--cloud-white);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(-40%) rotate(-7deg) scale(0.86);
+  transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.founder-rows li:nth-child(2) .founder-row__photo { transform: translateY(-40%) rotate(5deg) scale(0.86); }
+.founder-row__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.founder-row:hover .founder-row__photo,
+.founder-row:focus-visible .founder-row__photo {
+  opacity: 1;
+  transform: translateY(-50%) rotate(-3deg) scale(1);
+}
+.founder-rows li:nth-child(2) .founder-row:hover .founder-row__photo,
+.founder-rows li:nth-child(2) .founder-row:focus-visible .founder-row__photo {
+  transform: translateY(-50%) rotate(3deg) scale(1);
+}
+@media (hover: none), (max-width: 900px) {
+  .founder-row__photo { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .founder-row__photo { transition: opacity 0.2s ease; }
+}
+
 @media (max-width: 900px) {
   .stage-split,
   .number-halves { grid-template-columns: 1fr; }
