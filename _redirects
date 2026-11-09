@@ -1,10 +1,21 @@
 # Cloudflare Pages redirects. One rule per line: <from> <to> <status>
 #
+# NOT IN EFFECT (checked 2026-11-09): evewaste.com is served by GitHub Pages,
+# which ignores this file. The live fallbacks are the canonical/refresh tags
+# in about.html and use-cases.html, and _config.yml's exclude list (which is
+# what actually keeps blog/posts/ and the internal notes off the site).
+#
 # The About page was retired on 2026-09-03. Its founding story and the three
 # values moved onto the Platform page, so anything already linking to /about.html
 # lands on the section it was looking for rather than a 404.
 /about.html   /platform.html#why   301
 /about        /platform.html#why   301
+
+# Blog posts are written as Markdown in blog/posts/ and built into blog/*.html
+# by `npm run blog`. The Markdown sources, drafts included, would otherwise be
+# readable at /blog/posts/<name>.md, so they are served as a 404. (On GitHub
+# Pages, _config.yml's exclude list does this job instead.)
+/blog/posts/*   /404.html   404
 
 # The pilot page is temporarily disabled while the team confirms its details and
 # data (2026-09-07). Serves the 404 page with a real 404 status rather than

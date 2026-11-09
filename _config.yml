@@ -1,0 +1,30 @@
+# GitHub Pages runs this repository through Jekyll before publishing it. This
+# file exists only to keep internal files OFF evewaste.com. Without it, every
+# file below was served publicly, and Jekyll also turned every Markdown file
+# into a web page (evewaste.com/DECISIONS.html, /CONTENT.html, and so on).
+#
+# It does NOT make these files private: the GitHub repository itself is public,
+# so they remain readable at github.com/kylafallis/eve_waste.
+#
+# Anything new that is for the team rather than for visitors (notes, scripts,
+# backend code) belongs on this list. Files and folders whose names start with
+# "_" or "." are already left out by Jekyll.
+exclude:
+  # Internal notes
+  - BUILD_BRIEF.md
+  - CONTENT.md
+  - DECISIONS.md
+  # Blog sources and drafts. The published posts are the generated
+  # blog/*.html pages; the Markdown they are built from stays off the site.
+  - blog/posts/
+  # Backend, build scripts and tooling
+  - supabase/
+  - tools/
+  - package.json
+  - package-lock.json
+  - node_modules/
+  - eve_waste.code-workspace
+  # Local-only folders (also git-ignored, listed in case one is ever committed)
+  - images/source/
+  - images/_candidates/
+  - test-contracts/

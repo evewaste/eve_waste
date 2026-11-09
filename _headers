@@ -1,5 +1,10 @@
 # Cloudflare Pages headers for evewaste.com
 #
+# NOT IN EFFECT (checked 2026-11-09): evewaste.com is served by GitHub Pages,
+# which ignores this file. None of the headers below, the CSP included, reach
+# visitors, and GitHub caches every file for 10 minutes rather than the year
+# set here. It takes effect only if the site moves to Cloudflare Pages.
+#
 # The CSP is allowlist-only: no 'unsafe-inline' and no 'unsafe-eval' anywhere.
 # Every external origin below is one the site actually calls. If you add a
 # provider (analytics, a new form endpoint, an embed), it will be blocked
