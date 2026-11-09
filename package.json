@@ -2,17 +2,19 @@
   "name": "eve-waste-site",
   "private": true,
   "version": "1.0.0",
-  "description": "Static site for EvE Waste LLC. No build step for the site itself; sharp is a local devDependency used only by tools/build-images.mjs.",
+  "description": "Static site for EvE Waste LLC. No build step for the site itself. sharp (images) and marked (blog Markdown) are local devDependencies used only by the scripts in tools/.",
   "type": "module",
   "scripts": {
     "build:images": "node tools/build-images.mjs",
     "build:brand": "node tools/build-brand.mjs",
     "build:og": "node tools/build-og.mjs",
     "stamp": "node tools/stamp-assets.mjs",
-    "build": "npm run build:brand && npm run build:og && npm run build:images && npm run sync:faq && npm run stamp",
+    "blog": "node tools/build-blog.mjs && node tools/stamp-assets.mjs",
+    "build": "npm run build:brand && npm run build:og && npm run build:images && npm run sync:faq && npm run blog",
     "sync:faq": "node tools/sync-faq.mjs"
   },
   "devDependencies": {
+    "marked": "^14.1.4",
     "sharp": "^0.35.4"
   }
 }

@@ -36,19 +36,26 @@ for (const dir of ['css', 'js']) {
 }
 
 // Matches href="css/x.css" or src="js/x.js", with or without an existing ?v=.
-const REF = /(href|src)="((?:css|js)\/[A-Za-z0-9_.-]+\.(?:css|js))(\?v=[0-9a-f]+)?"/g;
+// Blog posts live one folder down and reference "../css/x.css"; the "../" is kept.
+const REF = /(href|src)="((?:\.\.\/)?)((?:css|js)\/[A-Za-z0-9_.-]+\.(?:css|js))(\?v=[0-9a-f]+)?"/g;
+
+const pages = [
+  ...(await readdir(ROOT)).filter(f => f.endsWith('.html')),
+  ...(await readdir(path.join(ROOT, 'blog')).catch(() => []))
+    .filter(f => f.endsWith('.html')).map(f => `blog/${f}`)
+];
 
 let changed = 0;
-for (const file of (await readdir(ROOT)).filter(f => f.endsWith('.html'))) {
+for (const file of pages) {
   const full = path.join(ROOT, file);
   const before = await readFile(full, 'utf8');
-  const after = before.replace(REF, (whole, attr, asset) => {
+  const after = before.replace(REF, (whole, attr, up, asset) => {
     const h = hashes.get(asset);
     if (!h) {
       console.warn(`  ${file}: references ${asset}, which does not exist on disk`);
       return whole;
     }
-    return `${attr}="${asset}?v=${h}"`;
+    return `${attr}="${up}${asset}?v=${h}"`;
   });
   if (after !== before) {
     await writeFile(full, after);
