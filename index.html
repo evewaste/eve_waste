@@ -60,7 +60,7 @@
   <link rel="preload" href="assets/fonts/cinzel-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css?v=78f402cb">
-  <link rel="stylesheet" href="css/styles.css?v=8fb52a5c">
+  <link rel="stylesheet" href="css/styles.css?v=1ce33bbc">
   <link rel="stylesheet" href="css/home.css?v=a5add991">
 </head>
 <body>
@@ -93,7 +93,6 @@
         <li><a href="index.html" class="menu-link">Home<span class="menu-link__arrow" aria-hidden="true"> &rarr;</span></a></li>
         <li><a href="platform.html" class="menu-link">Platform<span class="menu-link__arrow" aria-hidden="true"> &rarr;</span></a></li>
         <li><a href="built.html" class="menu-link">What We've Built<span class="menu-link__arrow" aria-hidden="true"> &rarr;</span></a></li>
-        <li><a href="investors.html" class="menu-link">Investors<span class="menu-link__arrow" aria-hidden="true"> &rarr;</span></a></li>
         <li><a href="faq.html" class="menu-link">FAQ<span class="menu-link__arrow" aria-hidden="true"> &rarr;</span></a></li>
         <li><a href="blog.html" class="menu-link">Blog<span class="menu-link__arrow" aria-hidden="true"> &rarr;</span></a></li>
         <li><a href="team.html" class="menu-link">Team<span class="menu-link__arrow" aria-hidden="true"> &rarr;</span></a></li>
@@ -141,10 +140,11 @@
           </p>
         </div>
         <div class="hero__actions fade-up stagger-2">
-          <!-- The pilot page is disabled (see _redirects), and the raise is the live ask,
-               so the primary CTA points at the investors page rather than promising a pilot. -->
-          <a href="investors.html" class="btn btn--primary btn--lg">For investors</a>
-          <a href="platform.html" class="btn btn--ghost btn--lg">How it works</a>
+          <!-- The pilot page is disabled (see _redirects) and the investors page was
+               removed (2026-12-16), so the CTAs explain the system and open a conversation
+               rather than promising a pilot. -->
+          <a href="platform.html" class="btn btn--primary btn--lg">How it works</a>
+          <a href="contact.html" class="btn btn--ghost btn--lg">Start a conversation</a>
         </div>
       </div>
 
@@ -162,8 +162,8 @@
     <!-- Where we are. The honest stage statement, placed first so nothing below it
          can read as a deployed product. Every line here is either something the
          company has built or something Kyla stated on 2026-09-13: second-stage
-         bio-reactor, waste-tracking model in development, pre-seed raise and grant
-         applications. No milestone dates, amounts or throughput figures are stated,
+         bio-reactor, waste-tracking model in development. (The fundraising node was
+         removed with the investors page, 2026-12-16.) No milestone dates, amounts or throughput figures are stated,
          because none have been supplied.
          Rendered as the full-width stage rail (styles.css): the fill stops at the
          last node that is under way, so the line itself states the stage. -->
@@ -197,14 +197,6 @@
           <h3 class="stage-rail__title">Waste-tracking model</h3>
           <p class="stage-rail__body">We are developing the waste-tracking model now. It reads what a site throws
             out and turns it into a report a site can act on.</p>
-        </li>
-        <li class="stage-rail__node stage-rail__node--next">
-          <span class="stage-rail__dot" aria-hidden="true"></span>
-          <span class="stage-rail__status">Raising</span>
-          <h3 class="stage-rail__title">Pre-seed round</h3>
-          <p class="stage-rail__body">We are raising pre-seed funding and applying for grants to build stage two.
-            No clients yet, and no revenue claimed until there is.</p>
-          <a class="stage-rail__link" href="investors.html">What the round funds &rarr;</a>
         </li>
       </ol>
     </section>
@@ -431,7 +423,6 @@
         <div class="footer__col">
           <h4>Company</h4>
           <ul>
-            <li><a href="investors.html">Investors</a></li>
             <li><a href="team.html">Meet the Team</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>

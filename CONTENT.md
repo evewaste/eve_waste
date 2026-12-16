@@ -1,7 +1,10 @@
 # EvE Waste — Content Deck
 **Single source of truth for all site copy. Rev 2026-09-14.**
 
-> **Page map as of 2026-09-14:** index, platform, built, investors, faq, team, contact, privacy.
+> **Page map as of 2026-12-16:** index, platform, built, faq, team, contact, privacy.
+> The investors page and all fundraising copy (pre-seed, grants, "raising") were
+> removed on 2026-12-16 at Kyla's request; §7 and the raise lines below are kept
+> for history only. Do not put fundraising copy back on the site.
 > `about.html` is a canonical stub. `use-cases.html` (the pilot) is temporarily
 > disabled and routed to 404 while the team confirms its data.
 >
@@ -297,7 +300,7 @@ for pricing". A hedge invites the question; silence lets the conversation start.
 
 ---
 
-## 7. Investors (`investors.html`) — added 2026-09-14
+## 7. Investors (`investors.html`) — added 2026-09-14, REMOVED 2026-12-16 (history only)
 
 A separate page rather than a section on the home page, at Kyla's direction, and in
 the main navigation. The hero's primary CTA points here.

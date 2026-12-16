@@ -509,6 +509,15 @@ body.menu-is-open { overflow: hidden; }
 .section__header { margin-bottom: 60px; }
 .section__header--centered { text-align: center; display: flex; flex-direction: column; align-items: center; }
 
+/* Button row under a section header (moved from the retired investors.css). */
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 36px;
+}
+.section__header--centered .cta-actions { justify-content: center; }
+
 /* --- Stats --- */
 .stat__value {
   font-family: var(--font-headline);
@@ -555,7 +564,9 @@ body.menu-is-open { overflow: hidden; }
   margin: 0;
   padding: 0 var(--bleed-pad);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* One equal column per node, however many there are. */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--rail-gap);
   position: relative;
 }
@@ -637,7 +648,7 @@ body.menu-is-open { overflow: hidden; }
   .stage-rail { --rail-gap: 24px; }
 }
 @media (max-width: 768px) {
-  .stage-rail { grid-template-columns: 1fr; --rail-gap: 36px; }
+  .stage-rail { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr; --rail-gap: 36px; }
   .stage-rail::before,
   .stage-rail::after {
     top: 0;

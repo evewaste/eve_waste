@@ -14,7 +14,7 @@ founderPanels.forEach(panel => {
   panel.addEventListener('click', open);
 });
 
-// The investors page links to team.html#<founder>; open that founder's panel.
+// Links to team.html#<founder> open that founder's panel.
 const openFromHash = () => {
   const target = location.hash && document.getElementById(location.hash.slice(1));
   if (target && target.classList.contains('founder-panel')) openPanel(target);

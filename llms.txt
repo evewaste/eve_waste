@@ -8,9 +8,8 @@
 
 EvE Waste is a development-stage company. The AD system prototype is built and
 has been through test runs. The bio-reactor is in its second stage of
-development, and the waste-tracking model is in development. The company is
-raising a pre-seed round and applying for grants. There are no clients, no
-revenue and no measured client results. Nothing on the site is published as a
+development, and the waste-tracking model is in development. There are no
+clients, no revenue and no measured client results. Nothing on the site is published as a
 client result, and no completion dates are published.
 
 Positioning is cost first: the bio-reactor being built processes food waste for
@@ -54,8 +53,6 @@ Accepted: all food waste. No refusal list is published.
 - [Platform](https://evewaste.com/platform.html): how the bio-reactor works, the market
   case, the founding story and company values.
 - [What we have built](https://evewaste.com/built.html): the prototypes built to date.
-- [Investors](https://evewaste.com/investors.html): the pre-seed raise, the development
-  stage, what the round funds, and how figures on this site are labelled.
 - [FAQ](https://evewaste.com/faq.html): company stage, permitting, odour, digestate, air
   rules, cost against landfill, and what the bio-reactor accepts.
 - [Team](https://evewaste.com/team.html): Ben Rosenthal (Founder & CEO), Brenden Fowler
