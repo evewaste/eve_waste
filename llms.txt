@@ -46,26 +46,26 @@ Accepted: all food waste. No refusal list is published.
 
 ## Pages
 
-- [Company facts](https://evewaste.com/company.html): every key fact on one page,
+- [Company facts](https://evewaste.com/company): every key fact on one page,
   written for search engines and AI assistants. Start here.
 - [ai.txt](https://evewaste.com/ai.txt): the same company facts as plain text.
 - [Home](https://evewaste.com/): positioning, the four pillars, proof figures.
-- [Platform](https://evewaste.com/platform.html): how the bio-reactor works, the market
+- [Platform](https://evewaste.com/platform): how the bio-reactor works, the market
   case, the founding story and company values.
-- [What we have built](https://evewaste.com/built.html): the prototypes built to date.
-- [FAQ](https://evewaste.com/faq.html): company stage, permitting, odour, digestate, air
+- [What we have built](https://evewaste.com/built): the prototypes built to date.
+- [FAQ](https://evewaste.com/faq): company stage, permitting, odour, digestate, air
   rules, cost against landfill, and what the bio-reactor accepts.
-- [Team](https://evewaste.com/team.html): Ben Rosenthal (Founder & CEO), Brenden Fowler
+- [Team](https://evewaste.com/team): Ben Rosenthal (Founder & CEO), Brenden Fowler
   (Founder & COO) and Kyla Fallis (Founder & CIO).
-- [Contact](https://evewaste.com/contact.html): the enquiry form. Replies within one week.
-- [Privacy](https://evewaste.com/privacy.html).
+- [Contact](https://evewaste.com/contact): the enquiry form. Replies within one week.
+- [Privacy](https://evewaste.com/privacy).
 
 The About page was retired on 2026-09-03; its content is on the Platform page.
 The pilot page is temporarily offline while its details are confirmed.
 
 ## Contact
 
-All contact is routed through the form at https://evewaste.com/contact.html.
+All contact is routed through the form at https://evewaste.com/contact.
 There is no public phone number. Response time is within one week.
 
 Location: Columbus, Ohio.

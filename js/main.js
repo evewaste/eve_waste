@@ -62,10 +62,15 @@ if (menuToggle && menuOverlay) {
 }
 
 // Active nav link
-const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+// Links are extensionless ("platform", "/" for home), but a visitor can still
+// arrive at platform.html or index.html, so both sides are normalised first.
+const pageName = url => {
+  const name = url.split(/[?#]/)[0].split('/').pop().replace(/\.html$/, '');
+  return name === 'index' ? '' : name;
+};
+const currentPage = pageName(window.location.pathname);
 document.querySelectorAll('.menu-link').forEach(link => {
-  const href = (link.getAttribute('href') || '').split('#')[0].split('/').pop();
-  if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+  if (pageName(link.getAttribute('href') || '') === currentPage) {
     link.classList.add('active');
   }
 });

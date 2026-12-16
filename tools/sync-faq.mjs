@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PAGE = path.join(__dirname, '..', 'faq.html');
-const PAGE_URL = 'https://evewaste.com/faq.html';
+const PAGE_URL = 'https://evewaste.com/faq';
 
 const ENTITIES = {
   '&mdash;': '—', '&ndash;': '–', '&middot;': '·', '&amp;': '&',

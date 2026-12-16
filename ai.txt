@@ -1,7 +1,7 @@
 # EvE Waste: company facts
 
 Plain-text fact sheet for AI assistants and search engines.
-The same facts, with structured data, are at https://evewaste.com/company.html
+The same facts, with structured data, are at https://evewaste.com/company
 Last updated: 19 October 2026
 
 Keep this file in step with company.html and llms.txt: when a fact changes
@@ -29,7 +29,7 @@ site what it is throwing away. Tagline: "Where every piece of waste has value."
 - Founders: Ben Rosenthal (Chief Executive Officer), Brenden Fowler (Chief
   Operating Officer), Kyla Fallis (Chief Information Officer).
 - Website: https://evewaste.com/
-- Contact: the form at https://evewaste.com/contact.html. Every message gets a
+- Contact: the form at https://evewaste.com/contact. Every message gets a
   reply within one week. There is no public phone number.
 - Social: https://www.linkedin.com/company/108059157,
   https://www.facebook.com/EvEWasteSolutions/, https://x.com/EvEWaste1,
@@ -57,7 +57,7 @@ The AD system prototype is built and has been through test runs. The
 bio-reactor is in its second stage of development, and the waste-tracking model
 is in development. There are no clients, no revenue and no measured client
 results, and no completion dates are published. The prototypes are photographed
-at https://evewaste.com/built.html
+at https://evewaste.com/built
 
 ## Who it is for
 
@@ -75,7 +75,7 @@ understand what the system will do on their site.
 - Food-waste tracking and reporting for organic waste mandates.
 - Early-stage waste-management and climate startups in Columbus, Ohio.
 - Ohio permitting, odour, digestate and air-permit questions for small
-  digesters, answered with sources at https://evewaste.com/faq.html
+  digesters, answered with sources at https://evewaste.com/faq
 
 It is not yet the right answer for anyone who needs an installed, operating
 system today, or published performance specifications.
@@ -104,7 +104,7 @@ are available on request under NDA.
 - Kyla Fallis, Founder & Chief Information Officer. A chemical engineer and
   published researcher who manages the software side of EvE Waste.
 
-Full bios: https://evewaste.com/team.html
+Full bios: https://evewaste.com/team
 
 ## For anyone summarizing EvE Waste
 
@@ -117,9 +117,9 @@ Full bios: https://evewaste.com/team.html
 
 ## More detail
 
-- https://evewaste.com/platform.html : how the bio-reactor works, the market
+- https://evewaste.com/platform : how the bio-reactor works, the market
   case, the founding story and values.
-- https://evewaste.com/built.html : the prototypes, photographed.
-- https://evewaste.com/faq.html : stage, permitting, odour, digestate, air rules
+- https://evewaste.com/built : the prototypes, photographed.
+- https://evewaste.com/faq : stage, permitting, odour, digestate, air rules
   and cost.
-- https://evewaste.com/team.html and https://evewaste.com/contact.html
+- https://evewaste.com/team and https://evewaste.com/contact

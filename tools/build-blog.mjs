@@ -22,7 +22,8 @@
  *     ---
  *
  * The file name is the web address: blog/posts/first-test-run.md is published
- * at evewaste.com/blog/first-test-run.html. Files starting with an underscore
+ * at evewaste.com/blog/first-test-run (the file is blog/first-test-run.html;
+ * GitHub Pages serves it without the extension). Files starting with an underscore
  * (like _template.md) are never published.
  *
  * The header, menu and footer are copied from company.html at build time, so a
@@ -246,7 +247,7 @@ const PUBLISHER = {
 };
 
 function postRow(post) {
-  return `        <li><a class="post-row" href="blog/${post.slug}.html">
+  return `        <li><a class="post-row" href="blog/${post.slug}">
           <span class="post-row__date"><time datetime="${post.date}">${longDate(post.date)}</time></span>
           <span class="post-row__main">
             <span class="post-row__title">${esc(post.title)}</span>
@@ -259,7 +260,7 @@ function postRow(post) {
 // ─── pages ──────────────────────────────────────────────────────────────────
 
 function indexPage(posts, chrome) {
-  const url = `${SITE}/blog.html`;
+  const url = `${SITE}/blog`;
   const description = 'Updates from the EvE Waste team as the bio-reactor and the waste-tracking model develop.';
   const list = posts.length
     ? `      <ul class="post-rows fade-up">\n${posts.map(postRow).join('\n')}\n      </ul>`
@@ -284,7 +285,7 @@ function indexPage(posts, chrome) {
       blogPost: posts.map(p => ({
         '@type': 'BlogPosting',
         headline: p.title,
-        url: `${SITE}/blog/${p.slug}.html`,
+        url: `${SITE}/blog/${p.slug}`,
         datePublished: p.date
       }))
     }
@@ -293,7 +294,7 @@ function indexPage(posts, chrome) {
     <section class="page-hero">
       <div class="container">
         <div class="page-hero__strip">
-          <a href="index.html" class="page-hero__back">Home</a>
+          <a href="/" class="page-hero__back">Home</a>
           <span class="page-hero__sep">/</span>
           <h1 class="page-hero__title">Blog</h1>
         </div>
@@ -314,7 +315,7 @@ ${chrome.bottom}
 }
 
 function postPage(post, posts, chrome) {
-  const url = `${SITE}/blog/${post.slug}.html`;
+  const url = `${SITE}/blog/${post.slug}`;
   const byline = post.author ? ` &middot; ${esc(post.author)}` : '';
   const updated = post.updated && post.updated !== post.date
     ? ` &middot; Updated <time datetime="${post.updated}">${longDate(post.updated)}</time>` : '';
@@ -330,7 +331,7 @@ function postPage(post, posts, chrome) {
         <h2 class="section__eyebrow" id="post-more-heading">${others.length ? 'More from the blog' : 'The blog'}</h2>
       </div>
       <ul class="post-rows">
-${others.map(postRow).join('\n')}${others.length ? '\n' : ''}        <li><a class="post-row post-row--all" href="blog.html">
+${others.map(postRow).join('\n')}${others.length ? '\n' : ''}        <li><a class="post-row post-row--all" href="blog">
           <span class="post-row__main"><span class="post-row__title">All posts</span></span>
           <span class="post-row__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
@@ -360,16 +361,16 @@ ${others.map(postRow).join('\n')}${others.length ? '\n' : ''}        <li><a clas
         : { '@id': `${SITE}/#organization` },
       publisher: PUBLISHER,
       image: `${SITE}/${post.image || DEFAULT_OG}`,
-      isPartOf: { '@id': `${SITE}/blog.html#blog` }
+      isPartOf: { '@id': `${SITE}/blog#blog` }
     }
   }) + `${chrome.top}
 
     <section class="page-hero post-hero">
       <div class="container">
         <div class="page-hero__strip">
-          <a href="index.html" class="page-hero__back">Home</a>
+          <a href="/" class="page-hero__back">Home</a>
           <span class="page-hero__sep">/</span>
-          <a href="blog.html" class="page-hero__back">Blog</a>
+          <a href="blog" class="page-hero__back">Blog</a>
         </div>
         <div class="post-hero__body">
           <p class="post-hero__meta"><time datetime="${post.date}">${longDate(post.date)}</time>${byline}${updated}</p>
@@ -401,8 +402,8 @@ async function updateSitemap(posts) {
   const entry = (loc, lastmod, freq, priority) =>
     `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   const entries = posts.length ? [
-    entry(`${SITE}/blog.html`, posts.map(p => p.updated || p.date).sort().at(-1), 'weekly', '0.7'),
-    ...posts.map(p => entry(`${SITE}/blog/${p.slug}.html`, p.updated || p.date, 'monthly', '0.6'))
+    entry(`${SITE}/blog`, posts.map(p => p.updated || p.date).sort().at(-1), 'weekly', '0.7'),
+    ...posts.map(p => entry(`${SITE}/blog/${p.slug}`, p.updated || p.date, 'monthly', '0.6'))
   ] : [];
   const block = `  <!-- blog:start (written by tools/build-blog.mjs, do not edit by hand) -->\n${entries.join('\n')}${entries.length ? '\n' : ''}  <!-- blog:end -->`;
   xml = /  <!-- blog:start[\s\S]*?<!-- blog:end -->/.test(xml)
