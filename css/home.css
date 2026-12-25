@@ -758,6 +758,13 @@
 .newsletter-form input::placeholder { color: #6B6560; }
 .newsletter-form .btn { border-radius: 0; padding-left: 40px; padding-right: 40px; }
 .newsletter-form.is-hidden { display: none; }
+/* Consent line under the form: what people sign up for and how to leave. */
+.newsletter-note {
+  margin-top: 12px;
+  font-size: var(--text-sm);
+  color: var(--on-surface-variant);
+}
+.newsletter-note a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
 .newsletter-success,
 .newsletter-error {
   display: none;
