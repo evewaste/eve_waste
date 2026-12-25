@@ -93,9 +93,14 @@
   margin-bottom: 28px;
   text-wrap: balance;
 }
+/* Sub-line at full Clay Blue (12.53:1 on Digestate Green) and a size up from
+   body-lg, so it reads as the second line of the headline, not small print. */
 .hero__sub {
-  color: rgba(218,225,222,0.82);
-  max-width: 540px;
+  color: var(--primary-fixed);
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.45;
+  max-width: 32ch;
   margin-bottom: 0;
 }
 .hero__actions {
@@ -104,6 +109,25 @@
   gap: 16px;
 }
 .hero__actions .btn { justify-content: center; }
+/* The one hero button, in bright Sprout Green with Digestate Green text
+   (4.91:1), larger than the standard .btn--lg. Hover goes to Clay Blue
+   (12.53:1); the lift is dropped under reduced motion by the zeroed
+   transition tokens, and the transform itself is removed below. */
+.hero__cta {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: 19px;
+  font-weight: 500;
+  padding: 22px 48px;
+}
+.hero__cta:hover {
+  background-color: var(--primary-fixed);
+  color: var(--on-accent);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__cta:hover { transform: none; }
+}
 
 /* --- Scroll cue --- */
 /* Under the copy on the left, not centred: the centre of the screen is the
