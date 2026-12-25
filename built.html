@@ -61,7 +61,7 @@
   <link rel="preload" href="assets/fonts/barlow-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css?v=78f402cb">
   <link rel="stylesheet" href="css/styles.css?v=1ce33bbc">
-  <link rel="stylesheet" href="css/use-cases.css?v=da314a83">
+  <link rel="stylesheet" href="css/use-cases.css?v=8367e5b3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -177,10 +177,10 @@
       </div>
 
       <article class="proto-band fade-up">
-        <!-- Hovering or focusing the figure fades a green panel over the photograph.
+        <!-- Hovering the figure, or focusing the link inside it, fades a green panel over the photograph.
              Its copy is the specifications-on-request block from CONTENT.md §4,
              no specification VALUES exist, and none are invented here. -->
-        <figure class="prototype-figure proto-band__media" tabindex="0">
+        <figure class="prototype-figure proto-band__media">
           <div class="prototype-photo prototype-photo--filled">
             <picture>
               <source type="image/avif"
@@ -199,7 +199,7 @@
             <p>Throughput, footprint, retention time, biogas yield, methane content,
                digestate output, utility connections, and commissioning timelines are
                available on request under NDA.</p>
-            <span class="prototype-overlay__cta">Request specifications &rarr;</span>
+            <a class="prototype-overlay__cta" href="contact?inquiry=information">Request specifications<span aria-hidden="true"> &rarr;</span></a>
           </figcaption>
         </figure>
         <div class="proto-band__text">

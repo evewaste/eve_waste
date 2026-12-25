@@ -294,6 +294,8 @@
   letter-spacing: 0.06em;
   color: var(--inverse-primary);
 }
+a.prototype-overlay__cta { align-self: flex-start; text-decoration: underline; text-underline-offset: 3px; }
+a.prototype-overlay__cta:hover { color: var(--cloud-white); }
 .prototype-link {
   font-family: var(--font-mono);
   font-size: 13px;
@@ -407,6 +409,8 @@
   .pilot-step:focus-within .pilot-step__panel { display: block; transform: none; }
   /* No hover on touch, show the overlay copy always rather than hiding it. */
   .prototype-overlay { position: static; opacity: 1; background: var(--primary); }
+  /* Sprout text on the --primary fill is too faint for a link; use white. */
+  a.prototype-overlay__cta { color: var(--cloud-white); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pilot-step__panel, .prototype-overlay { transition: none; }
