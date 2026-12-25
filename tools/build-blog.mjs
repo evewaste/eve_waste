@@ -228,7 +228,7 @@ ${ldJson(ld)}
        Without it .fade-up stays at its visible resting state. -->
   <script>document.documentElement.classList.add('js');</script>
 
-  <link rel="preload" href="assets/fonts/cinzel-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/styles.css">

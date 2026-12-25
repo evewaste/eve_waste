@@ -5,8 +5,8 @@
  * Design language: EvE Waste Brand Guide v1.0 (Brenden Fowler).
  * Color palette:   Forest Green / Clay Blue / Digestate Green /
  *                  Cloud White / Seedling Green / Sprout Green / Stone Grey.
- * Typography:      Cinzel for headlines, Barlow (Light for body and
- *                  subheadings), both self-hosted.
+ * Typography:      Barlow Semi Condensed for headlines, Barlow (Light for
+ *                  body and subheadings), both self-hosted.
  */
 
 :root {
@@ -93,13 +93,16 @@
 
   /* ═══════════════════════════════════════
      TYPOGRAPHY , font families
-     Cinzel for headlines, Barlow for everything else.
+     Barlow Semi Condensed for headlines, Barlow for everything else.
   ═══════════════════════════════════════ */
-  /* Cinzel for headings and display lines; Barlow for subheadings, labels and
-     body. Barlow Light (300) is the body and subheading weight. Both are
-     self-hosted (css/styles.css @font-face), never loaded from Google. */
-  --font-headline: 'Cinzel', Georgia, 'Times New Roman', serif;
-  --font-serif:    'Cinzel', Georgia, 'Times New Roman', serif;
+  /* Barlow Semi Condensed for headings and display lines (replaced Cinzel on
+     2026-12-25: an engraved roman read as heritage, not industrial equipment);
+     Barlow for subheadings, labels and body. Barlow Light (300) is the body and
+     subheading weight. Both are self-hosted (css/styles.css @font-face), never
+     loaded from Google. --font-serif is kept as a name so old call sites
+     resolve; it now points at the same sans as --font-headline. */
+  --font-headline: 'Barlow Semi Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif:    'Barlow Semi Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
   --font-subhead:  'Barlow', 'Helvetica Neue', Arial, sans-serif;
   --font-body:     'Barlow', 'Helvetica Neue', Arial, sans-serif;
   --font-sans:     'Barlow', 'Helvetica Neue', Arial, sans-serif;

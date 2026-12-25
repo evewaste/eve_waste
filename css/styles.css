@@ -1,21 +1,39 @@
-/* --- Cinzel + Barlow, self-hosted -----------------------------------------
+/* --- Barlow Semi Condensed + Barlow, self-hosted ---------------------------
    Never loaded from fonts.googleapis.com: that would disclose every visitor's
    IP to Google (privacy.html says no font provider sees it), and the CSP in
    _headers only allows font-src 'self', so a Google link would be blocked on
    the live site anyway.
 
-   Latin subset only. Cinzel is one variable file (400-900); Barlow is one
+   Latin subset only. Barlow Semi Condensed (headings) is one static file per
+   weight: 600, 700 and 800 (a declared 900 resolves to 800). Barlow is one
    static file per weight the site uses: 300 (body and subheadings), 300
    italic, and 400/500/600 for labels and buttons. Both are SIL Open Font
-   License 1.1, see assets/fonts/Cinzel-OFL.txt and Barlow-OFL.txt.
-   Regenerate by re-downloading the latin woff2 that fonts.googleapis.com
-   serves for each. */
+   License 1.1, see assets/fonts/BarlowSemiCondensed-OFL.txt and
+   Barlow-OFL.txt. The Semi Condensed files are the latin woff2 from the
+   @fontsource/barlow-semi-condensed package (v6.0.0), the same files Google
+   Fonts serves. */
 @font-face {
-  font-family: 'Cinzel';
+  font-family: 'Barlow Semi Condensed';
   font-style: normal;
-  font-weight: 400 900;
+  font-weight: 600;
   font-display: swap;
-  src: url('../assets/fonts/cinzel-latin-var.woff2') format('woff2');
+  src: url('../assets/fonts/barlow-semi-condensed-latin-600.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/barlow-semi-condensed-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../assets/fonts/barlow-semi-condensed-latin-800.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
