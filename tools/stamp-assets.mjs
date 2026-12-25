@@ -37,7 +37,8 @@ for (const dir of ['css', 'js']) {
 
 // Matches href="css/x.css" or src="js/x.js", with or without an existing ?v=.
 // Blog posts live one folder down and reference "../css/x.css"; the "../" is kept.
-const REF = /(href|src)="((?:\.\.\/)?)((?:css|js)\/[A-Za-z0-9_.-]+\.(?:css|js))(\?v=[0-9a-f]+)?"/g;
+// 404.html uses root-relative "/css/x.css" so it works at nested paths; the "/" is kept.
+const REF = /(href|src)="((?:\.\.\/|\/)?)((?:css|js)\/[A-Za-z0-9_.-]+\.(?:css|js))(\?v=[0-9a-f]+)?"/g;
 
 const pages = [
   ...(await readdir(ROOT)).filter(f => f.endsWith('.html')),
