@@ -182,7 +182,10 @@
 }
 .faq-item__question::-webkit-details-marker { display: none; }
 .faq-item__question::after {
+  /* The empty alt text keeps screen readers from reading "plus" after every
+     question; the first line is the fallback for browsers without it. */
   content: '+';
+  content: '+' / '';
   flex-shrink: 0;
   font-weight: 300;
   font-size: 1.4em;
@@ -194,7 +197,7 @@
   background-color: var(--dark-surface);
   color: var(--primary-fixed);
 }
-.faq-item[open] .faq-item__question::after { content: '\2212'; color: var(--inverse-primary); }
+.faq-item[open] .faq-item__question::after { content: '\2212'; content: '\2212' / ''; color: var(--inverse-primary); }
 .faq-item__question:focus-visible { outline-offset: -3px; }
 .faq-item[open] .faq-item__question:focus-visible { outline-color: var(--inverse-primary); }
 .faq-item__answer {
