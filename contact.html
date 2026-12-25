@@ -61,7 +61,7 @@
   <link rel="preload" href="assets/fonts/barlow-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css?v=78f402cb">
   <link rel="stylesheet" href="css/styles.css?v=5de66f28">
-  <link rel="stylesheet" href="css/contact.css?v=9a530d53">
+  <link rel="stylesheet" href="css/contact.css?v=bbb60b86">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -153,6 +153,7 @@
                    aria-hidden-focus rule. -->
               <input type="checkbox" name="botcheck" class="hidden"
                      tabindex="-1" autocomplete="off">
+              <p class="form-note"><span class="required">*</span> required</p>
               <div class="form-row">
                 <div class="form-field">
                   <label for="firstName">First name <span class="required">*</span></label>
@@ -176,6 +177,7 @@
                 <select id="inquiry" name="inquiry" required>
                   <option value="">Select one...</option>
                   <option value="information">Information inquiry</option>
+                  <option value="partnership">Partnership</option>
                   <option value="meeting">Set up a meeting</option>
                   <option value="sales">Sales inquiry</option>
                   <option value="media">Media request</option>
@@ -210,9 +212,9 @@
         </div>
       </div>
       <ul class="partner-rows fade-up">
-        <li><a class="partner-row" href="#contact">Distribution partners<span class="sr-only">: contact us</span><span class="partner-row__arrow" aria-hidden="true">&rarr;</span></a></li>
-        <li><a class="partner-row" href="#contact">Technology integration<span class="sr-only">: contact us</span><span class="partner-row__arrow" aria-hidden="true">&rarr;</span></a></li>
-        <li><a class="partner-row" href="#contact">EPC &amp; consultancy<span class="sr-only">: contact us</span><span class="partner-row__arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a class="partner-row" href="contact?inquiry=partnership#contact">Distribution partners<span class="sr-only">: contact us</span><span class="partner-row__arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a class="partner-row" href="contact?inquiry=partnership#contact">Technology integration<span class="sr-only">: contact us</span><span class="partner-row__arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a class="partner-row" href="contact?inquiry=partnership#contact">EPC &amp; consultancy<span class="sr-only">: contact us</span><span class="partner-row__arrow" aria-hidden="true">&rarr;</span></a></li>
       </ul>
     </section>
 
@@ -258,6 +260,6 @@
   </footer>
 
   <script src="js/main.js?v=322795da"></script>
-  <script src="js/contact.js?v=8ffa4aa1"></script>
+  <script src="js/contact.js?v=ce1d03fc"></script>
 </body>
 </html>

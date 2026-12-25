@@ -277,6 +277,8 @@ for pricing". A hedge invites the question; silence lets the conversation start.
 
 **Inquiry type options — replace the existing list with exactly these:**
 - Information inquiry
+- Partnership *(added 2026-12-25; value `partnership`, which the "Build with EvE"
+  rows on the contact page preselect via `?inquiry=partnership`)*
 - Investor or grant inquiry *(added 2026-09-14; value `investor`, which is what
   `investors.html` and `js/contact.js` preselect via `?inquiry=investor`)*
 - Set up a meeting
