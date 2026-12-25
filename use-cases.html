@@ -79,7 +79,7 @@
   <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css?v=6f5ce69a">
-  <link rel="stylesheet" href="css/styles.css?v=fcd6259a">
+  <link rel="stylesheet" href="css/styles.css?v=250c46c6">
   <link rel="stylesheet" href="css/use-cases.css?v=8367e5b3">
 </head>
 <body>
@@ -93,6 +93,15 @@
              srcset="assets/eve-logo-176.png 1x, assets/eve-logo-352.png 2x"
              width="176" height="50" alt="" loading="eager" decoding="async">
       </a>
+      <!-- Desktop bar: three links. Under 768px it hides and the menu button
+           opens the full overlay instead (css/styles.css). -->
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__links">
+          <li><a href="platform" class="site-nav__link">Platform</a></li>
+          <li><a href="team" class="site-nav__link">Team</a></li>
+          <li><a href="contact" class="site-nav__link">Contact</a></li>
+        </ul>
+      </nav>
       <button type="button" class="menu-toggle" id="menuToggle"
         aria-expanded="false" aria-controls="menuOverlay"
         aria-label="Open navigation menu">
@@ -379,7 +388,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=322795da"></script>
+  <script src="js/main.js?v=60981437"></script>
   <script src="js/use-cases.js?v=64a8f416"></script>
 </body>
 </html>

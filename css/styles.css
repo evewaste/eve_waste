@@ -230,6 +230,31 @@ body.menu-is-open .site-header { z-index: calc(var(--z-overlay) + 1); }
   display: block;
 }
 
+/* --- Desktop nav bar ---
+   Three links in the header from 768px up: Platform, Team, Contact. Every
+   other page is one click away in the footer. Under 768px the bar hides and
+   the menu button opens the full overlay. The links stay white (13.45:1 on
+   Forest Green, 16.65:1 on Digestate Green); hover and the current page are
+   marked with an underline, not a colour change, so text contrast never drops. */
+.site-nav { display: none; }
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 44px);
+}
+.site-nav__link {
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--font-headline);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--on-dark);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition-fast);
+}
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] { border-bottom-color: var(--accent); }
 /* --- Menu Toggle --- */
 .menu-toggle {
   -webkit-appearance: none;
@@ -386,6 +411,13 @@ body.menu-is-open { overflow: hidden; }
   .menu-overlay { padding: 96px var(--margin-desktop) 40px; }
   .menu-overlay__nav { grid-template-columns: 1fr; gap: 40px; }
   .menu-link { font-size: clamp(2rem, 9vw, 3rem); }
+}
+/* Desktop: the header link bar replaces the menu button and overlay. Placed
+   after the overlay rules so it wins the cascade. */
+@media (min-width: 768px) {
+  .site-nav { display: block; margin-left: auto; }
+  .menu-toggle,
+  .menu-overlay { display: none; }
 }
 
 /* --- Buttons (sharp corners) --- */

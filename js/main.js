@@ -48,6 +48,14 @@ if (menuToggle && menuOverlay) {
     if (e.key === 'Escape' && menuOverlay.classList.contains('is-open')) closeMenu();
   });
 
+  // From 768px up the overlay and its button are hidden (the header shows the
+  // link bar instead). If the window widens while the menu is open, close it so
+  // the page is not left scroll-locked behind an invisible dialog.
+  const desktopNav = window.matchMedia('(min-width: 768px)');
+  desktopNav.addEventListener('change', e => {
+    if (e.matches && menuOverlay.classList.contains('is-open')) closeMenu();
+  });
+
   // Focus trap
   const focusableSelectors = 'a[href], button:not([disabled])';
   document.addEventListener('keydown', e => {
@@ -72,6 +80,11 @@ const currentPage = pageName(window.location.pathname);
 document.querySelectorAll('.menu-link').forEach(link => {
   if (pageName(link.getAttribute('href') || '') === currentPage) {
     link.classList.add('active');
+  }
+});
+document.querySelectorAll('.site-nav__link').forEach(link => {
+  if (pageName(link.getAttribute('href') || '') === currentPage) {
+    link.setAttribute('aria-current', 'page');
   }
 });
 
