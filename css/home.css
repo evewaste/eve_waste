@@ -199,12 +199,17 @@
    over the column rather than pushed below it, so opening one never moves the
    rest of the page. Revealed by CSS on :hover/:focus-within (and .is-open from
    home.js for touch) so it still works with JS off. */
+/* Lead and rows (2026-12-25): the first figure is the large lead block on the
+   left and spans both rows; the other two stack as rows on the right, rather
+   than three identical columns. Which figure leads is set by the DOM order. */
 .intro__stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   border-top: 1px solid var(--outline);
   border-bottom: 1px solid var(--outline);
 }
+.stat-block:first-child { grid-row: span 2; }
+.stat-block:nth-child(3) { border-top: 1px solid var(--outline-variant); }
 .stat-block {
   position: relative;
   border-left: 1px solid var(--outline-variant);
@@ -228,14 +233,16 @@
 }
 .stat-block:first-child .stat-block__trigger,
 .stat-block:first-child .stat-block__detail { padding-left: var(--bleed-pad); }
-.stat-block:last-child .stat-block__trigger,
-.stat-block:last-child .stat-block__detail { padding-right: var(--bleed-pad); }
+.stat-block:not(:first-child) .stat-block__trigger,
+.stat-block:not(:first-child) .stat-block__detail { padding-right: var(--bleed-pad); }
+.stat-block:not(:first-child) .stat-block__trigger { min-height: clamp(250px, 19vw, 290px); }
 
 .stat-block__trigger .stat__value {
-  font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+  font-size: clamp(2.2rem, 3.6vw, 3.25rem);
   font-weight: 800;
   letter-spacing: 0.01em;
 }
+.stat-block:first-child .stat__value { font-size: clamp(3.5rem, 8vw, 7.5rem); line-height: 1; }
 .stat-block__trigger .stat__label { max-width: 32ch; margin-top: auto; }
 .stat-block__trigger .stat__label,
 .stat-block__trigger .stat__basis { transition: opacity var(--transition-base); }
@@ -287,15 +294,18 @@
 /* One column: each figure gets the full width, so the panel always fits. */
 @media (max-width: 1024px) {
   .intro__stats { grid-template-columns: 1fr; }
+  .stat-block:first-child { grid-row: auto; }
   .stat-block { border-left: 0; border-top: 1px solid var(--outline-variant); }
   .stat-block:first-child { border-top: 0; }
   .stat-block__trigger,
   .stat-block__detail,
   .stat-block:first-child .stat-block__trigger,
   .stat-block:first-child .stat-block__detail,
-  .stat-block:last-child .stat-block__trigger,
-  .stat-block:last-child .stat-block__detail { padding-left: var(--bleed-pad); padding-right: var(--bleed-pad); }
-  .stat-block__trigger { min-height: 230px; }
+  .stat-block:not(:first-child) .stat-block__trigger,
+  .stat-block:not(:first-child) .stat-block__detail { padding-left: var(--bleed-pad); padding-right: var(--bleed-pad); }
+  .stat-block__trigger,
+  .stat-block:not(:first-child) .stat-block__trigger { min-height: 230px; }
+  .stat-block:first-child .stat-block__trigger { min-height: 280px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stat-block__detail { transition: none; transform: none; }
