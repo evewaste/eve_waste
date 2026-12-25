@@ -61,7 +61,7 @@
   <link rel="preload" href="assets/fonts/barlow-latin-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/theme.css?v=6f5ce69a">
   <link rel="stylesheet" href="css/styles.css?v=250c46c6">
-  <link rel="stylesheet" href="css/home.css?v=101e1c9f">
+  <link rel="stylesheet" href="css/home.css?v=8f3e4ef1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -263,51 +263,35 @@
       </div>
     </section>
 
-    <!-- Why EvE Waste, one pillar per screen. Each pillar is a full-viewport panel
-         that pins (position: sticky) while the next one slides up over it, with
-         the background stepping through the brand greens. CSS only, no scroll
-         script. Copy is CONTENT.md's four pillars, unchanged. Below 769px the
-         panels stop pinning and simply stack. -->
-    <section class="chapters" id="pillars" aria-labelledby="pillarsTitle">
-      <div class="chapters__intro">
-        <div class="container">
-          <h2 class="section__title" id="pillarsTitle">Four ways we put waste to work</h2>
-        </div>
+    <!-- Why EvE Waste: four plain rows in one short section (2026-12-25). This
+         replaced four full-screen pinned panels, which cost a phone four screens
+         of scrolling for four sentences. Copy is CONTENT.md's four pillars. -->
+    <section class="section section--dark pillars" id="pillars" aria-labelledby="pillarsTitle">
+      <div class="container">
+        <h2 class="section__title fade-up" id="pillarsTitle">Four ways we put waste to work</h2>
+        <ol class="pillar-rows fade-up">
+        <li class="pillar-row">
+          <span class="pillar-row__num" aria-hidden="true">01</span>
+          <h3 class="pillar-row__title">Transforming food waste for cost, value, and impact</h3>
+          <p class="pillar-row__body">We are building a bio-reactor that processes food waste for less than a landfill charges and gets more value out of it. Through the process of anaerobic digestion, food waste becomes clean energy and fertilizer.</p>
+        </li>
+        <li class="pillar-row">
+          <span class="pillar-row__num" aria-hidden="true">02</span>
+          <h3 class="pillar-row__title">Managing waste for less than a landfill charges</h3>
+          <p class="pillar-row__body">Our modelling puts the new economic value at up to 19% against landfilling. The savings a host site sees come out of that margin, and the figure stays labelled as modelled until a running unit can measure it.</p>
+        </li>
+        <li class="pillar-row">
+          <span class="pillar-row__num" aria-hidden="true">03</span>
+          <h3 class="pillar-row__title">Waste data that comes with the unit</h3>
+          <p class="pillar-row__body">We are developing the waste-tracking model now. It reads what a site throws out and turns it into a report: where the waste comes from, what it costs, and what an organic waste mandate needs to see.</p>
+        </li>
+        <li class="pillar-row">
+          <span class="pillar-row__num" aria-hidden="true">04</span>
+          <h3 class="pillar-row__title">Doing it all while protecting the Earth</h3>
+          <p class="pillar-row__body">The system puts economics first and the Earth second. Nutrients stay in the loop for the next crop of food, and clean energy comes out of the same process.</p>
+        </li>
+        </ol>
       </div>
-      <ol class="chapters__list">
-        <li class="chapter">
-          <span class="chapter__num" aria-hidden="true">01</span>
-          <div class="chapter__text">
-            <span class="chapter__count" aria-hidden="true">01 / 04</span>
-            <h3 class="chapter__title">Transforming food waste for cost, value, and impact</h3>
-            <p class="chapter__body">We are building a bio-reactor that processes food waste for less than a landfill charges and gets more value out of it. Through the process of anaerobic digestion, food waste becomes clean energy and fertilizer.</p>
-          </div>
-        </li>
-        <li class="chapter">
-          <span class="chapter__num" aria-hidden="true">02</span>
-          <div class="chapter__text">
-            <span class="chapter__count" aria-hidden="true">02 / 04</span>
-            <h3 class="chapter__title">Managing waste for less than a landfill charges</h3>
-            <p class="chapter__body">Our modelling puts the new economic value at up to 19% against landfilling. The savings a host site sees come out of that margin, and the figure stays labelled as modelled until a running unit can measure it.</p>
-          </div>
-        </li>
-        <li class="chapter">
-          <span class="chapter__num" aria-hidden="true">03</span>
-          <div class="chapter__text">
-            <span class="chapter__count" aria-hidden="true">03 / 04</span>
-            <h3 class="chapter__title">Waste data that comes with the unit</h3>
-            <p class="chapter__body">We are developing the waste-tracking model now. It reads what a site throws out and turns it into a report: where the waste comes from, what it costs, and what an organic waste mandate needs to see.</p>
-          </div>
-        </li>
-        <li class="chapter">
-          <span class="chapter__num" aria-hidden="true">04</span>
-          <div class="chapter__text">
-            <span class="chapter__count" aria-hidden="true">04 / 04</span>
-            <h3 class="chapter__title">Doing it all while protecting the Earth</h3>
-            <p class="chapter__body">The system puts economics first and the Earth second. Nutrients stay in the loop for the next crop of food, and clean energy comes out of the same process.</p>
-          </div>
-        </li>
-      </ol>
     </section>
 
     <!-- Landfill vs EvE, paired rows.
@@ -440,6 +424,6 @@
   </footer>
 
   <script src="js/main.js?v=60981437"></script>
-  <script src="js/home.js?v=8ef60f9c"></script>
+  <script src="js/home.js?v=772ce17f"></script>
 </body>
 </html>

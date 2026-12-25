@@ -184,5 +184,5 @@ document.querySelectorAll('.stat-block').forEach(block => {
   });
 });
 
-// "Why EvE Waste" needs no script: each pillar pins with position: sticky
-// (css/home.css, .chapter).
+// "Why EvE Waste" needs no script: it is four plain rows (css/home.css,
+// .pillar-row).
