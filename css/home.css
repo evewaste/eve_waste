@@ -84,11 +84,6 @@
   flex-direction: column;
   align-items: flex-start;
 }
-.hero__eyebrow {
-  color: var(--inverse-primary);
-  display: block;
-  margin-bottom: 24px;
-}
 .hero__headline {
   color: var(--primary-fixed);
   font-size: clamp(2.4rem, 4.8vw, 4.75rem);
@@ -808,7 +803,6 @@
   background-color: var(--dark-surface);
   padding: var(--section-padding) 0 0;
 }
-.chapters__intro .section__eyebrow { color: var(--on-primary-container); }
 .chapters__intro .section__title { color: var(--primary-fixed); margin-bottom: 0; }
 
 .chapters__list { list-style: none; margin: 0; padding: 0; }

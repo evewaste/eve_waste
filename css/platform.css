@@ -386,7 +386,7 @@ div.faq-item__answer > p { max-width: none; break-inside: avoid; }
   background-color: var(--dark-surface-deep);
   color: var(--on-primary-container);
 }
-.manifesto .section__eyebrow { color: var(--inverse-primary); }
+.manifesto .manifesto__title { color: var(--primary-fixed); margin-bottom: 24px; }
 .manifesto__story {
   margin: 8px 0 0;
   font-family: var(--font-subhead);

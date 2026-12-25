@@ -491,18 +491,9 @@ body.menu-is-open { overflow: hidden; }
 .section--slate { background-color: var(--industrial-slate); color: var(--on-primary); }
 .section--tinted { background-color: var(--surface-container-low); }
 
-.section__eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--bio-moss);
-  margin-bottom: 16px;
-  display: block;
-}
-.section--dark .section__eyebrow { color: var(--on-primary-container); }
-.section--slate .section__eyebrow { color: var(--primary-fixed-dim); }
+/* The small letter-spaced eyebrow labels that sat above every section title
+   were removed on 2026-12-25: each one repeated what the heading below it
+   already said. Do not bring the class back. */
 
 .section__title {
   font-family: var(--font-headline);

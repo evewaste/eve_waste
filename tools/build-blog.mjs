@@ -328,7 +328,7 @@ function postPage(post, posts, chrome) {
   const more = `
     <nav class="post-more" aria-labelledby="post-more-heading">
       <div class="container">
-        <h2 class="section__eyebrow" id="post-more-heading">${others.length ? 'More from the blog' : 'The blog'}</h2>
+        <h2 class="section__title" id="post-more-heading">${others.length ? 'More from the blog' : 'The blog'}</h2>
       </div>
       <ul class="post-rows">
 ${others.map(postRow).join('\n')}${others.length ? '\n' : ''}        <li><a class="post-row post-row--all" href="blog">
