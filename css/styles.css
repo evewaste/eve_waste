@@ -707,7 +707,8 @@ body.menu-is-open { overflow: hidden; }
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.38);
+  /* .62 on Digestate Green is 7.13:1 (was .38, 3.52:1, under AA for 12px). */
+  color: rgba(255,255,255,0.62);
   transition: color var(--transition-fast);
 }
 .page-hero__back:hover { color: rgba(255,255,255,0.72); }
@@ -760,7 +761,8 @@ body.menu-is-open { overflow: hidden; }
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(238,241,240,0.45);
+  /* .62 on Forest Green is 5.53:1 (was .45, 3.65:1, under AA for 11px). */
+  color: rgba(238,241,240,0.62);
   margin-bottom: 20px;
 }
 .footer__col ul { display: flex; flex-direction: column; gap: 12px; }
