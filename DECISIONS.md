@@ -150,6 +150,25 @@ alternatives are recorded here rather than lost:
   candidates were an offset/staggered stack and a single sentence per value with no
   headings at all.
 
+## 40. UI clean-up pass (2026-12-25): what waits on the founders
+Kyla approved a clean-up from a 15-point design checklist. What changed: headings
+moved from Cinzel to Barlow Semi Condensed (self-hosted), eyebrow labels removed
+site-wide, Platform / Team / Contact in the desktop header (overlay under 768px),
+one hero button (How it works), the four pinned pillars made four plain rows, the
+three home figures laid out as one lead plus two rows, and five home sentences cut.
+Not changed, because figures need founder sign-off:
+* **19%** (stat block 2 and pillar 2). Still has no model behind it, see item 37.
+  The checklist says "delete made-up stats"; keep, source or pull is your call.
+* **5,000+ yrs** (stat block 1, basis Historical). It now sits in the lead
+  position on the home page because it is first in the markup. If it stays, 15%
+  (Industry data, sourced) may be the stronger lead: swap the first and third
+  `.stat-block` in `index.html`.
+* **Stat provenance panels** were not trimmed (item 32 still applies).
+Sentences cut from the home page, all restorable from CONTENT.md: the second
+sentence of the Where we are lead, the second sentence of the waste-tracking rail
+node, pillar 1's anaerobic digestion sentence, pillar 4's "economics first and the
+Earth second" sentence, and "The landfill column is sourced and current."
+
 ---
 
 ## Resolved
